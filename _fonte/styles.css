@@ -834,3 +834,9 @@ h2 { text-align: center; }
   .fit li { padding: 16px 6px; }
   .fit__close .btn { width: auto; }
 }
+
+/* hero: toda a copy centralizada na coluna */
+.hero__copy { text-align: center; }
+.hero__title, .hero__sub, .hero__micro { text-align: center; margin-inline: auto; }
+.hero__cta-group { justify-content: center; }
+@media (max-width: 680px) { .hero__cta-group .btn { width: auto; } }
