@@ -4,13 +4,13 @@
    ========================================================================== */
 
 /* Fontes hospedadas no próprio site (subconjunto latino; variáveis: um arquivo cobre todos os pesos) */
-@font-face { font-family: 'Actor'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/actor-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Archivo Black'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/archivo-black-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans Devanagari'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans Devanagari'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plex-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans Devanagari'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plex-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* ─── Fontes de reserva com métricas ajustadas (evita "pulo" de layout) ─── */
-@font-face { font-family: 'Actor Fallback'; src: local('Arial'); size-adjust: 98%; ascent-override: 96%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial'); size-adjust: 104%; ascent-override: 88%; descent-override: 22%; line-gap-override: 0%; }
 @font-face { font-family: 'Plex Fallback'; src: local('Arial'); size-adjust: 100%; ascent-override: 100%; descent-override: 26%; line-gap-override: 0%; }
 
 /* ─── RESET ─── */
@@ -44,7 +44,7 @@ button { font: inherit; }
   --on-dark-muted: rgba(255,255,255,.74); /* texto de apoio sobre azul-marinho (≥ 7:1) */
 
   /* tipografia */
-  --ff-display: 'Actor', 'Actor Fallback', Arial, sans-serif;
+  --ff-display: 'Archivo Black', 'Archivo Fallback', Arial, sans-serif;
   --ff-body: 'IBM Plex Sans Devanagari', 'Plex Fallback', system-ui, sans-serif;
   --fs-2xs: .75rem;      /* rótulos em caixa-alta */
   --fs-xs: .8125rem;     /* 13px: legendas, selos */
@@ -52,9 +52,9 @@ button { font: inherit; }
   --fs-base: 1rem;       /* 16px: corpo */
   --fs-md: 1.0625rem;    /* 17px: texto de destaque */
   --fs-lg: clamp(1.0625rem, 1.6vw, 1.1875rem);
-  --fs-h3: clamp(1.15rem, 2vw, 1.3rem);
-  --fs-h2: clamp(1.85rem, 3.8vw, 2.7rem);
-  --fs-h1: clamp(2rem, 4vw, 3.05rem);
+  --fs-h3: clamp(1.05rem, 1.8vw, 1.15rem);
+  --fs-h2: clamp(1.55rem, 3.2vw, 2.2rem);
+  --fs-h1: clamp(1.7rem, 3.5vw, 2.6rem);
   --fs-quote: clamp(1.15rem, 2vw, 1.35rem);
 
   /* forma, sombra (3 níveis, tom azulado) e movimento */
@@ -75,8 +75,8 @@ body {
 p { text-wrap: pretty; }
 
 /* ─── TIPOGRAFIA ─── */
-h1, h2, h3 { font-family: var(--ff-display); line-height: 1.16; font-weight: 400; text-wrap: balance; letter-spacing: -.012em; color: var(--heading); font-variant-numeric: lining-nums; }
-h1 { font-size: var(--fs-h1); letter-spacing: -.015em; }
+h1, h2, h3 { font-family: var(--ff-display); line-height: 1.2; font-weight: 400; text-wrap: balance; letter-spacing: -.005em; color: var(--heading); font-variant-numeric: lining-nums; }
+h1 { font-size: var(--fs-h1); line-height: 1.15; letter-spacing: -.01em; }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
 em { font-style: normal; }
@@ -167,7 +167,7 @@ em { font-style: normal; }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .header__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
 .header__brand img { width: 38px; height: 38px; }
-.header__brand span { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 400; letter-spacing: .01em; }
+.header__brand span { font-family: var(--ff-display); font-size: 1.02rem; font-weight: 400; letter-spacing: .01em; }
 .header__brand span b { color: var(--gold); font-weight: 400; }
 .header__nav { display: flex; gap: 6px; }
 .header__nav a { color: rgba(255,255,255,.85); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; padding: 10px 14px; border-radius: 50px; transition: color .2s, background .2s; }
@@ -190,7 +190,7 @@ em { font-style: normal; }
 .trust__card { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 4px; box-shadow: 0 24px 48px -20px rgba(7,18,31,.35); }
 .trust__item { padding: 28px 26px 30px; }
 .trust__item + .trust__item { border-left: 1px solid var(--border); }
-.trust__item strong { display: block; font-family: var(--ff-display); font-weight: 400; font-size: 1.18rem; line-height: 1.25; color: var(--heading); margin-bottom: 8px; }
+.trust__item strong { display: block; font-family: var(--ff-display); font-weight: 400; font-size: 1rem; line-height: 1.3; color: var(--heading); margin-bottom: 8px; }
 .trust__item span { display: block; font-size: var(--fs-sm); line-height: 1.55; color: var(--muted); }
 .tile { display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: transparent; color: var(--accent-ink); border: 1px solid color-mix(in srgb, var(--accent-ink) 38%, transparent); }
 
@@ -229,7 +229,7 @@ em { font-style: normal; }
 .pillar { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 22px 24px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); transition: border-color .3s ease, background .3s ease, transform .3s var(--ease); }
 .pillar:hover { border-color: rgba(201,168,76,.55); background: rgba(255,255,255,.08); transform: translateX(4px); }
 .pillar__num { font-family: var(--ff-display); font-variant-numeric: lining-nums; font-size: 2.2rem; font-weight: 400; line-height: 1; color: var(--gold); }
-.pillar h3 { margin-bottom: 6px; font-size: 1.2rem; letter-spacing: 0; }
+.pillar h3 { margin-bottom: 6px; font-size: 1.05rem; letter-spacing: 0; }
 .pillar p { color: var(--on-dark-muted); font-size: var(--fs-sm); }
 .approach__note { color: var(--on-dark-muted); font-size: var(--fs-sm); margin-bottom: 26px; max-width: 54ch; }
 .approach__stage { position: relative; align-self: end; display: flex; justify-content: center; align-items: flex-end; min-height: 560px; }
@@ -276,7 +276,7 @@ em { font-style: normal; }
 .sobre__name { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.15; }
 .sobre__spec { font-size: var(--fs-xs); color: var(--accent-ink); font-weight: 600; letter-spacing: .12em; margin: 8px 0 22px; }
 .sobre p { color: var(--muted); margin-bottom: 16px; max-width: 60ch; }
-.sobre__quote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--gold); font-family: var(--ff-display); font-size: var(--fs-quote); line-height: 1.5; color: var(--heading); }
+.sobre__quote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--gold); font-family: var(--ff-body); font-size: var(--fs-quote); line-height: 1.5; color: var(--heading); }
 .principles { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
 .principles li { background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding-inline: 2px; padding: 20px 18px 18px; font-size: var(--fs-sm); line-height: 1.45; color: var(--muted); }
 .principles strong { display: block; color: var(--heading); font-size: var(--fs-sm); margin-bottom: 4px; }
@@ -330,7 +330,7 @@ em { font-style: normal; }
 .tl-card { position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px 26px 24px; box-shadow: var(--sh-1); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s ease; }
 .tl-card:hover { transform: translateY(-3px); box-shadow: var(--sh-2); border-color: rgba(201,168,76,.6); }
 .tl-card { overflow: hidden; }
-.tl-card h3 { margin-bottom: 8px; font-size: 1.2rem; letter-spacing: 0; }
+.tl-card h3 { margin-bottom: 8px; font-size: 1.05rem; letter-spacing: 0; }
 .tl-card p { padding-right: 44px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.65; }
 .section__cta { text-align: center; margin-top: 56px; }
 
@@ -354,7 +354,7 @@ em { font-style: normal; }
 .case__name { font-size: var(--fs-base); font-weight: 600; color: var(--heading); letter-spacing: .06em; text-transform: uppercase; }
 .case__context { display: inline-block; font-size: var(--fs-xs); color: var(--accent-ink); font-weight: 600; background: var(--accent-soft); border-radius: 50px; padding: 3px 12px; margin: 8px 0 14px; }
 .case__disc { margin-top: 14px; font-size: var(--fs-2xs); letter-spacing: .06em; color: var(--muted); }
-.case__quote { font-family: var(--ff-display); font-size: var(--fs-quote); line-height: 1.5; color: var(--heading); }
+.case__quote { font-family: var(--ff-body); font-size: var(--fs-quote); line-height: 1.5; color: var(--heading); }
 .note { max-width: 740px; margin: 44px auto 0; text-align: center; font-size: var(--fs-xs); color: var(--muted); padding: 16px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; border-left: 3px solid var(--gold); }
 
 /* ─── CLÍNICA ─── */
@@ -378,7 +378,7 @@ em { font-style: normal; }
 .faq__side h2 { margin-bottom: 16px; }
 .faq__side p { color: var(--muted); margin-bottom: 26px; }
 .faq__help { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-.faq__help strong { display: block; font-weight: 400; font-family: var(--ff-display); font-size: 1.15rem; color: var(--heading); margin-bottom: 6px; }
+.faq__help strong { display: block; font-weight: 400; font-family: var(--ff-display); font-size: 1rem; color: var(--heading); margin-bottom: 6px; }
 .faq__help p { font-size: var(--fs-sm); margin-bottom: 18px; }
 .faq__help .btn { width: 100%; }
 .faq-item { border-bottom: 1px solid var(--border); }
@@ -464,7 +464,7 @@ footer { background: var(--navy3); color: var(--on-dark-muted); font-size: var(-
 .footer__grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
 .footer__brand { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .footer__brand img { width: 46px; height: 46px; }
-.footer__brand strong { display: block; color: var(--white); font-family: var(--ff-display); font-size: 1.15rem; font-weight: 400; }
+.footer__brand strong { display: block; color: var(--white); font-family: var(--ff-display); font-size: 1rem; font-weight: 400; }
 .footer__brand span { font-size: var(--fs-xs); color: var(--gold2); }
 footer h3 { font-family: var(--ff-body); font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--gold2); margin-bottom: 14px; font-weight: 600; }
 footer address { font-style: normal; line-height: 1.7; }
@@ -662,7 +662,7 @@ footer { contain-intrinsic-size: auto 380px; }
 @media (max-width: 480px) {
   .hide-sm { display: none; }
   .announce a { font-size: var(--fs-2xs); }
-  .header__brand span { font-size: 1.1rem; }
+  .header__brand span { font-size: .95rem; }
 }
 
 /* ==========================================================================
