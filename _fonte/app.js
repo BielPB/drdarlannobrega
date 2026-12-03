@@ -556,7 +556,7 @@ void main() {
   /* ── Header, progresso, link ativo, profundidade de rolagem, barra/FAB ── */
   (function () {
     var header = $('#header'), announce = $('#announce'), bar = $('#progressBar');
-    var sticky = $('#stickyCta'), fab = $('#fab'), final = $('#agendar');
+    var sticky = $('#stickyCta'), final = $('#agendar');
     var ticking = false, depth = {};
     function onScroll() {
       var y = window.scrollY;
@@ -572,7 +572,7 @@ void main() {
     onScroll();
     if (!('IntersectionObserver' in window)) return;
     var pastHero = false, atFinal = false;
-    var sync = function () { var show = pastHero && !atFinal; sticky.classList.toggle('is-visible', show); fab.classList.toggle('is-visible', show); };
+    var sync = function () { var show = pastHero && !atFinal; sticky.classList.toggle('is-visible', show); };
     new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; sync(); }).observe(heroEl);
     new IntersectionObserver(function (e) { atFinal = e[0].isIntersecting; sync(); }).observe(final);
     var links = $$('.header__nav a'), map = {};
