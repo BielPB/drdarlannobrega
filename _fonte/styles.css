@@ -277,19 +277,20 @@ em { font-style: normal; }
 .area-card--featured .area-card__link { border-top-color: rgba(255,255,255,.16); }
 
 /* ─── SOBRE ─── */
-.sobre { display: grid; grid-template-columns: 420px 1fr; gap: 80px; align-items: center; }
+.sobre { display: grid; grid-template-columns: 400px 1fr; gap: 88px; align-items: start; }
 .sobre__photo { position: relative; }
-.sobre__stage { position: relative; aspect-ratio: 4/5.3; display: flex; align-items: flex-end; justify-content: center; }
-.sobre__card { position: absolute; left: 0; right: 0; bottom: 0; height: 80%; border-radius: 4px; overflow: hidden; background: linear-gradient(170deg, #1d4079 0%, var(--navy) 100%); box-shadow: var(--sh-3); }
-.sobre__card::before { content: ''; position: absolute; inset: 14px; border-radius: 2px; border: 1px solid rgba(201,168,76,.28); }
-.sobre__doctor { position: relative; z-index: 2; width: 100%; height: auto; clip-path: inset(0 round 0 0 22px 22px); }
-.sobre__badge { position: absolute; left: -22px; bottom: 36px; z-index: 3; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; box-shadow: var(--sh-3); display: flex; align-items: center; gap: 12px; font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
-.sobre__badge .icon { color: var(--accent-ink); width: 26px; height: 26px; }
-.sobre__badge strong { display: block; color: var(--heading); font-size: var(--fs-sm); }
-.sobre__name { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.15; }
-.sobre__spec { font-size: var(--fs-xs); color: var(--accent-ink); font-weight: 600; letter-spacing: .12em; margin: 8px 0 22px; }
+.sobre__stage { position: relative; aspect-ratio: 4/5; display: flex; align-items: flex-end; justify-content: center; background: var(--navy); overflow: hidden; }
+.sobre__card { display: none; }
+.sobre__doctor { position: relative; z-index: 1; width: 100%; height: auto; }
+.sobre__text { padding-top: 8px; }
+.sobre__name { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.15; margin-bottom: 28px; }
+.sobre__lead { font-family: var(--ff-display); font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; color: var(--heading); max-width: 34em; margin-bottom: 22px; }
 .sobre p { color: var(--muted); margin-bottom: 16px; max-width: 60ch; }
-.sobre__quote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--gold); font-family: var(--ff-body); font-size: var(--fs-quote); line-height: 1.5; color: var(--heading); }
+.sobre p.sobre__lead { color: var(--heading); }
+.sobre__facts { margin: 34px 0 36px; max-width: 560px; border-top: 1px solid var(--border); }
+.sobre__facts > div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--border); }
+.sobre__facts dt { font-family: var(--ff-btn); font-weight: 600; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); padding-top: 3px; }
+.sobre__facts dd { color: var(--heading); font-weight: 500; }
 .principles { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
 .principles li { background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding-inline: 2px; padding: 20px 18px 18px; font-size: var(--fs-sm); line-height: 1.45; color: var(--muted); }
 .principles strong { display: block; color: var(--heading); font-size: var(--fs-sm); margin-bottom: 4px; }
@@ -539,9 +540,8 @@ footer { contain-intrinsic-size: auto 380px; }
   .approach__doctor { width: min(86%, 380px); }
   .areas { grid-template-columns: 1fr; }
   .area-card:nth-child(n) { grid-column: auto; }
-  .sobre { grid-template-columns: 1fr; gap: 60px; }
+  .sobre { grid-template-columns: 1fr; gap: 40px; }
   .sobre__photo { max-width: 380px; margin-inline: auto; }
-  .sobre__badge { left: -6px; }
   .clinica { grid-template-columns: 1fr; }
   .faq { grid-template-columns: 1fr; gap: 36px; }
   .faq__side { position: static; }
@@ -613,12 +613,7 @@ footer { contain-intrinsic-size: auto 380px; }
   .area-card__link { justify-content: center; gap: 14px; }
 
   /* sobre */
-  .sobre { text-align: center; }
-  .sobre p { margin-inline: auto; }
-  .sobre__quote { border-left: 0; position: relative; padding: 22px 0 0; text-align: center; }
-  .sobre__quote::before { content: ''; position: absolute; top: 0; left: 50%; width: 48px; height: 3px; margin-left: -24px; border-radius: 3px; background: var(--gold); }
-  .sobre__badge { left: 50%; transform: translateX(-50%); bottom: -18px; white-space: nowrap; }
-  .sobre__stage { margin-bottom: 18px; }
+  .sobre__facts > div { grid-template-columns: 1fr; gap: 4px; }
   .principles { grid-template-columns: 1fr; }
   .principles li { text-align: center; }
   .principles .tile { margin-inline: auto; }
