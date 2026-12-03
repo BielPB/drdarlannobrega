@@ -93,35 +93,6 @@
     if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
   });
 
-  /* ── Seletor "O que te trouxe até aqui?": monta a mensagem do WhatsApp (lembra na sessão).
-        Privacidade: o que a pessoa marca NÃO vai para pixel nem analytics; só entra na mensagem. ── */
-  (function () {
-    var grid = $('#checkGrid'), cta = $('#checkCta'), count = $('#checkCount');
-    if (!grid || !cta) return;
-    var intro = 'Olá, vim pelo site do Dr. Darlan Nóbrega.';
-    var ask = 'Quero saber os horários e o valor da consulta.';
-    var idle = 'Marque o que combina com você ou chame direto: a mensagem já vai pronta.';
-    function update() {
-      var picked = $$('input:checked', grid).map(function (i) { return i.value; });
-      var first = intro;
-      if (picked.length) {
-        var list = picked.length > 1 ? picked.slice(0, -1).join(', ') + ' e ' + picked.slice(-1) : picked[0];
-        first += ' O que me trouxe até aqui: ' + list + '.';
-      }
-      cta.href = waLink(first + '\n\n' + ask);
-      count.textContent = picked.length
-        ? 'Anotado. O que você marcou vai na mensagem, e o Dr. Darlan avalia o seu caso na consulta. Marcar aqui não é diagnóstico.'
-        : idle;
-      store.set('checklist', JSON.stringify(picked), true);
-    }
-    try {
-      var saved = JSON.parse(store.get('checklist', true) || '[]');
-      $$('input', grid).forEach(function (i) { if (saved.indexOf(i.value) > -1) i.checked = true; });
-      if (saved.length) update();
-    } catch (e) {}
-    grid.addEventListener('change', update);
-  })();
-
   /* ── Textura "neuro noise" (WebGL) no fundo da seção de consulta.
         Adaptado de Paper Shaders (Apache-2.0). Muito sutil, pausa fora da tela e com a aba oculta. ── */
   (function () {
