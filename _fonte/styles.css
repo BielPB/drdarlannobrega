@@ -674,6 +674,41 @@ footer { contain-intrinsic-size: auto 380px; }
   .header__brand span { font-size: .95rem; }
 }
 
+
+/* ─── NOVAS SEÇÕES DE COPY ─── */
+.hero__micro { margin-top: 14px; max-width: 460px; font-size: var(--fs-sm); line-height: 1.55; color: var(--on-dark-muted); }
+.mirror { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.mirror__block { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 4px; padding: 30px 30px 32px; box-shadow: var(--sh-1); }
+.mirror__block h3 { margin-bottom: 4px; }
+.mirror__block p { margin-top: 16px; color: var(--text); line-height: 1.7; }
+.mirror__close { max-width: 780px; margin: 48px auto 0; text-align: center; font-family: var(--ff-display); font-weight: var(--fw-title); font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.45; color: var(--heading); text-wrap: balance; }
+.why { max-width: 760px; margin: 0 auto; }
+.why h2 { margin-bottom: 22px; }
+.why p { color: var(--muted); font-size: var(--fs-md); margin-bottom: 18px; }
+.why strong { color: var(--heading); }
+.why .why__q { margin-top: 30px; padding-left: 20px; border-left: 3px solid var(--gold); font-family: var(--ff-display); font-weight: var(--fw-title); font-size: var(--fs-quote); line-height: 1.4; color: var(--heading); }
+.contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contrast__col { border: 1px solid var(--border); border-radius: 4px; padding: 32px 32px 34px; background: var(--surface); }
+.contrast__col--no { background: var(--bg-alt); }
+.contrast__col--yes { border-top: 3px solid var(--gold); }
+.contrast h3 { margin-bottom: 22px; }
+.contrast ul { list-style: none; display: grid; gap: 16px; }
+.contrast li { position: relative; padding-left: 24px; line-height: 1.55; }
+.contrast li::before { content: ''; position: absolute; left: 0; top: .55em; width: 10px; height: 2px; background: #8d93a1; }
+.contrast__col--yes li::before { height: 8px; width: 8px; top: .5em; background: var(--gold); transform: rotate(45deg); }
+.clinica__links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font-size: var(--fs-sm); }
+.clinica__links a { color: var(--on-dark); text-underline-offset: 4px; }
+.clinica__links a:hover { color: var(--gold2); }
+.area-card .btn { align-self: flex-start; margin-top: auto; }
+.area-card__lead { font-weight: 500; }
+@media (max-width: 960px) { .mirror, .contrast { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .mirror__block, .contrast__col { padding: 24px 22px 26px; }
+  .area-card .btn { align-self: center; }
+  .hero__micro { margin-inline: auto; text-align: center; }
+  .clinica__links { justify-content: center; }
+}
+
 /* ==========================================================================
    MOVIMENTO
    ========================================================================== */

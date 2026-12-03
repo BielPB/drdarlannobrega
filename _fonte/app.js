@@ -51,7 +51,7 @@
   $$('a[href*="wa.me/"]').forEach(function (a) {
     var u;
     try { u = new URL(a.href); } catch (e) { return; }
-    var text = u.searchParams.get('text') || 'Olá, gostaria de agendar uma consulta com o Dr. Darlan.';
+    var text = u.searchParams.get('text') || 'Olá, vim pelo site do Dr. Darlan Nóbrega.\n\nQuero saber os horários e o valor da consulta.';
     a.href = waLink(text);
   });
 
@@ -93,32 +93,33 @@
     if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
   });
 
-  /* ── Checklist: mensagem do WhatsApp com o que a pessoa marcou (lembra na sessão) ── */
+  /* ── Seletor "O que te trouxe até aqui?": monta a mensagem do WhatsApp (lembra na sessão).
+        Privacidade: o que a pessoa marca NÃO vai para pixel nem analytics; só entra na mensagem. ── */
   (function () {
-    var grid = $('#checkGrid'), cta = $('#checkCta'), label = $('#checkCtaLabel'), count = $('#checkCount');
+    var grid = $('#checkGrid'), cta = $('#checkCta'), count = $('#checkCount');
     if (!grid || !cta) return;
-    var base = 'Olá, gostaria de agendar uma consulta com o Dr. Darlan.';
-    function update(fromUser) {
+    var intro = 'Olá, vim pelo site do Dr. Darlan Nóbrega.';
+    var ask = 'Quero saber os horários e o valor da consulta.';
+    var idle = 'Marque o que combina com você ou chame direto: a mensagem já vai pronta.';
+    function update() {
       var picked = $$('input:checked', grid).map(function (i) { return i.value; });
-      var msg = base;
+      var first = intro;
       if (picked.length) {
         var list = picked.length > 1 ? picked.slice(0, -1).join(', ') + ' e ' + picked.slice(-1) : picked[0];
-        msg += ' Estou buscando ajuda com: ' + list + '.';
+        first += ' O que me trouxe até aqui: ' + list + '.';
       }
-      cta.href = waLink(msg);
-      label.textContent = picked.length ? 'Falar com o Dr. Darlan sobre isso' : 'Agendar minha consulta';
+      cta.href = waLink(first + '\n\n' + ask);
       count.textContent = picked.length
-        ? picked.length + (picked.length === 1 ? ' item selecionado.' : ' itens selecionados.') + ' A mensagem já vai pronta no WhatsApp.'
-        : 'Nenhum item selecionado. Você também pode falar direto com o Dr. Darlan.';
+        ? 'Anotado. O que você marcou vai na mensagem, e o Dr. Darlan avalia o seu caso na consulta. Marcar aqui não é diagnóstico.'
+        : idle;
       store.set('checklist', JSON.stringify(picked), true);
-      if (fromUser) track('checklist_selecao', { itens: picked.length });
     }
     try {
       var saved = JSON.parse(store.get('checklist', true) || '[]');
       $$('input', grid).forEach(function (i) { if (saved.indexOf(i.value) > -1) i.checked = true; });
-      if (saved.length) update(false);
+      if (saved.length) update();
     } catch (e) {}
-    grid.addEventListener('change', function () { update(true); });
+    grid.addEventListener('change', update);
   })();
 
   /* ── Comparador antes/depois ── */
