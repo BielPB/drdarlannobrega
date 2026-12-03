@@ -7,7 +7,7 @@
 Edite SOMENTE os arquivos de _fonte/ (index.html, styles.css, app.js...). Os da raiz são gerados.
 Precisa de Node (esbuild via npx) para minificar; sem Node, copia sem minificar.
 """
-import argparse, re, shutil, subprocess, sys, datetime
+import argparse, re, shutil, subprocess, sys, datetime, hashlib
 from pathlib import Path
 
 SRC = Path(__file__).parent
@@ -30,11 +30,17 @@ else:
     html = html.replace('"url": "__SITE_URL__/",', '').replace('"image": "__SITE_URL__/assets/darlan-2.webp",', '"image": "assets/darlan-2.webp",')
 html = re.sub(r'<!--(?!\[).*?-->', '', html, flags=re.S)
 html = re.sub(r'\n\s*\n+', '\n', html)
-(OUT / 'index.html').write_text(html)
-shutil.copy(SRC / 'privacidade.html', OUT / 'privacidade.html')
 (OUT / 'assets').mkdir(exist_ok=True)
 minify(SRC / 'styles.css', OUT / 'assets' / 'styles.css', 'css')
 minify(SRC / 'app.js', OUT / 'assets' / 'app.js', 'js')
+
+# versão nos links de CSS/JS: o navegador busca de novo sempre que o arquivo muda
+def ver(path): return hashlib.md5(path.read_bytes()).hexdigest()[:8]
+def versioned(text):
+    text = text.replace('assets/styles.css"', 'assets/styles.css?v=' + ver(OUT / 'assets' / 'styles.css') + '"')
+    return text.replace('assets/app.js"', 'assets/app.js?v=' + ver(OUT / 'assets' / 'app.js') + '"')
+(OUT / 'index.html').write_text(versioned(html))
+(OUT / 'privacidade.html').write_text(versioned((SRC / 'privacidade.html').read_text()))
 
 robots = (SRC / 'robots.txt').read_text()
 if domain:

@@ -45,7 +45,7 @@ button { font: inherit; }
 
   /* tipografia */
   --ff-display: 'Montserrat', 'Montserrat Fallback', Arial, sans-serif;
-  --fw-title: 570;
+  --fw-title: 800;
   --ff-body: 'IBM Plex Sans Devanagari', 'Plex Fallback', system-ui, sans-serif;
   --fs-2xs: .75rem;      /* rótulos em caixa-alta */
   --fs-xs: .8125rem;     /* 13px: legendas, selos */
