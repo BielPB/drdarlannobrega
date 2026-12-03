@@ -43,5 +43,6 @@ if domain:
 else:
     (OUT / 'robots.txt').write_text(re.sub(r'\n?Sitemap:.*\n?', '\n', robots))
 for n in ('_headers', '.htaccess'):
-    shutil.copy(SRC / n, OUT / n)
+    if (SRC / n).exists():
+        shutil.copy(SRC / n, OUT / n)
 print('OK: site gerado na raiz.', 'Domínio:', domain or '(não definido)')

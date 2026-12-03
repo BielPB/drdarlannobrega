@@ -55,63 +55,6 @@
     a.href = waLink(text);
   });
 
-  /* ── Título do hero: revela palavra por palavra ── */
-  (function () {
-    var h1 = $('.hero__title');
-    if (!h1 || reduceMotion) return;
-    var i = 0;
-    (function wrap(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var w = document.createElement('span');
-            w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = part;
-            frag.appendChild(w);
-          });
-          node.replaceChild(frag, n);
-        } else if (n.nodeType === 1) { wrap(n); }
-      });
-    })(h1);
-  })();
-
-  /* ── Rótulo que acompanha o cursor (Arraste / Assistir) ── */
-  (function () {
-    if (!canHover) return;
-    var tag = document.createElement('div');
-    tag.className = 'cursor-tag'; tag.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(tag);
-    $$('[data-cursor]').forEach(function (el) {
-      el.addEventListener('pointerenter', function () {
-        if (el.classList.contains('is-playing')) return;
-        tag.textContent = el.getAttribute('data-cursor'); tag.classList.add('is-on');
-      });
-      el.addEventListener('pointermove', function (e) {
-        tag.style.left = e.clientX + 'px'; tag.style.top = (e.clientY + 34) + 'px';
-        if (el.classList.contains('is-playing')) tag.classList.remove('is-on');
-      });
-      el.addEventListener('pointerleave', function () { tag.classList.remove('is-on'); });
-      el.addEventListener('pointerdown', function () { tag.classList.remove('is-on'); });
-    });
-  })();
-
-  /* ── Frase que alterna no hero (leitor de tela lê a versão estática) ── */
-  (function () {
-    var box = $('#rotate');
-    if (!box || reduceMotion) return;
-    var items = $$('span', box);
-    if (items.length < 2) return;
-    var i = 0;
-    box.classList.add('is-live'); items[0].classList.add('is-on');
-    setInterval(function () {
-      items[i].classList.remove('is-on');
-      i = (i + 1) % items.length;
-      items[i].classList.add('is-on');
-    }, 2800);
-  })();
-
   /* ── Termos com explicação (hover, foco e toque) ── */
   (function () {
     var terms = $$('.term');
