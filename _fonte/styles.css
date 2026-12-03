@@ -144,7 +144,7 @@ em { font-style: normal; }
 }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: var(--h); padding: 12px calc(var(--h) * .55 + 8px);
+  min-height: var(--h); padding: 12px calc(var(--h) * .42 + 4px);
   font-family: var(--ff-btn); font-size: var(--fs-base); font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; text-align: center;
   color: var(--btn-ink); cursor: pointer; text-decoration: none; background: none; border: 0; border-radius: 0;
   transition: color .25s ease;
