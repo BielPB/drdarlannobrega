@@ -5,6 +5,7 @@
 
 /* Fontes hospedadas no próprio site (subconjunto latino; variáveis: um arquivo cobre todos os pesos) */
 @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/montserrat-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/poppins-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans Devanagari'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans Devanagari'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plex-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans Devanagari'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plex-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -46,6 +47,7 @@ button { font: inherit; }
   /* tipografia */
   --ff-display: 'Montserrat', 'Montserrat Fallback', Arial, sans-serif;
   --fw-title: 800;
+  --ff-btn: 'Poppins', 'Montserrat Fallback', Arial, sans-serif;
   --ff-body: 'IBM Plex Sans Devanagari', 'Plex Fallback', system-ui, sans-serif;
   --fs-2xs: .75rem;      /* rótulos em caixa-alta */
   --fs-xs: .8125rem;     /* 13px: legendas, selos */
@@ -141,7 +143,7 @@ em { font-style: normal; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: var(--h); padding: 12px calc(var(--h) * .55 + 8px);
-  font-family: var(--ff-body); font-size: var(--fs-base); font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; text-align: center;
+  font-family: var(--ff-btn); font-size: var(--fs-base); font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; text-align: center;
   color: var(--btn-ink); cursor: pointer; text-decoration: none; background: none; border: 0; border-radius: 0;
   transition: color .25s ease;
 }
@@ -488,7 +490,7 @@ footer address { font-style: normal; line-height: 1.7; }
 .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(13,31,60,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,.1); transform: translateY(110%); transition: transform .3s var(--ease); display: none; }
 .sticky-cta.is-visible { transform: none; }
 .sticky-cta .btn { width: 100%; }
-.fab { --h: 54px; position: fixed; right: 20px; bottom: 24px; z-index: 90; display: inline-flex; align-items: center; justify-content: center; min-height: var(--h); padding: 0 calc(var(--h) * .55 + 8px); color: var(--navy); text-decoration: none; font-weight: 600; font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease); filter: drop-shadow(0 10px 18px rgba(7,18,31,.35)); }
+.fab { --h: 54px; position: fixed; right: 20px; bottom: 24px; z-index: 90; display: inline-flex; align-items: center; justify-content: center; min-height: var(--h); padding: 0 calc(var(--h) * .55 + 8px); color: var(--navy); text-decoration: none; font-family: var(--ff-btn); font-weight: 600; font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease); filter: drop-shadow(0 10px 18px rgba(7,18,31,.35)); }
 .fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 
 /* ─── IMAGENS: entrada suave + esqueleto de carregamento ─── */
