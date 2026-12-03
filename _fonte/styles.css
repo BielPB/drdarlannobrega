@@ -127,7 +127,7 @@ em { font-style: normal; }
    Formato medido sobre _fonte/referencias/botao-modelo.png: cantos chanfrados (superior esquerdo e inferior direito)
    e entalhes côncavos nos outros dois lados. Tudo escala com --h (altura do botão). */
 .btn, .fab {
-  --h: 50px;
+  --h: 54px;
   --cx: calc(var(--h) * .68); --cy: calc(var(--h) * .62);
   --rr: calc(var(--h) * .425); --bite: calc(var(--h) * .35);
   --btn-bg: var(--gold); --btn-ink: var(--navy); --btn-bg-hover: var(--gold2);
@@ -144,15 +144,15 @@ em { font-style: normal; }
 }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: var(--h); padding: 10px calc(var(--h) * .38 + 2px);
+  min-height: var(--h); padding: 11px calc(var(--h) * .4 + 4px);
   font-family: var(--ff-btn); font-size: var(--fs-sm); font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; text-align: center;
   color: var(--btn-ink); cursor: pointer; text-decoration: none; background: none; border: 0; border-radius: 0;
   transition: color .25s ease;
 }
 .btn:hover::before, .fab:hover::before { background: var(--btn-bg-hover); transform: translateY(-2px); }
 .btn:active::before { transform: translateY(1px); transition-duration: .08s; }
-.btn--lg { --h: 54px; font-size: var(--fs-base); }
-.btn--sm { --h: 40px; font-size: var(--fs-xs); padding-block: 6px; }
+.btn--lg { --h: 58px; font-size: var(--fs-base); }
+.btn--sm { --h: 42px; font-size: var(--fs-xs); padding-block: 6px; }
 .btn--primary { --btn-bg: var(--gold); --btn-ink: var(--navy); --btn-bg-hover: var(--gold2); }
 .btn--ghost { --btn-bg: rgba(255,255,255,.1); --btn-ink: var(--white); --btn-bg-hover: rgba(255,255,255,.2); }
 .btn--ghost:hover { color: var(--gold2); }
@@ -174,7 +174,7 @@ em { font-style: normal; }
 /* ─── HEADER ─── */
 .header { position: fixed; top: var(--announce-h); left: 0; right: 0; z-index: 100; height: var(--header-h); border-bottom: 1px solid transparent; transition: background .3s ease, border-color .3s ease, height .3s ease, top .3s ease; }
 .header.is-scrolled { --header-h: 64px; height: 64px; top: 0; background: rgba(13,31,60,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: rgba(255,255,255,.08); }
-.header.is-scrolled .btn--sm { --h: 40px; }
+.header.is-scrolled .btn--sm { --h: 42px; }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .header__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
 .header__brand img { width: 38px; height: 38px; }
