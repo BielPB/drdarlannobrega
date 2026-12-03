@@ -151,7 +151,7 @@ em { font-style: normal; }
 }
 .btn:hover::before, .fab:hover::before { background: var(--btn-bg-hover); transform: translateY(-2px); }
 .btn:active::before { transform: translateY(1px); transition-duration: .08s; }
-.btn--lg { --h: 58px; font-size: var(--fs-base); }
+.btn--lg { --h: 64px; font-size: var(--fs-md); padding-inline: calc(var(--h) * .42 + 6px); }
 .btn--sm { --h: 42px; font-size: var(--fs-xs); padding-block: 6px; }
 .btn--primary { --btn-bg: var(--gold); --btn-ink: var(--navy); --btn-bg-hover: var(--gold2); }
 .btn--ghost { --btn-bg: rgba(255,255,255,.1); --btn-ink: var(--white); --btn-bg-hover: rgba(255,255,255,.2); }
