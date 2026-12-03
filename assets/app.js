@@ -1,5 +1,278 @@
-(function(){"use strict";var l={whatsapp:"5583981353360",ga4:"",metaPixel:"",gtm:""},o=function(t,e){return(e||document).querySelector(t)},f=function(t,e){return Array.prototype.slice.call((e||document).querySelectorAll(t))},k=function(t){return Math.max(0,Math.min(1,t))},q=window.matchMedia("(prefers-reduced-motion: reduce)").matches,F=window.matchMedia("(hover: hover)").matches,w={get:function(t,e){try{return(e?sessionStorage:localStorage).getItem(t)}catch{return null}},set:function(t,e,a){try{(a?sessionStorage:localStorage).setItem(t,e)}catch{}}};window.dataLayer=window.dataLayer||[];function v(t,e){e=e||{},window.dataLayer.push(Object.assign({event:t},e)),typeof window.gtag=="function"&&window.gtag("event",t,e),typeof window.fbq=="function"&&window.fbq(t==="whatsapp_click"?"track":"trackCustom",t==="whatsapp_click"?"Contact":t,e)}var C=o("#year");C&&(C.textContent=new Date().getFullYear());function D(){var t="site_origin",e=w.get(t,!0);if(e)return e;var a=new URLSearchParams(location.search),i="";try{i=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):""}catch{}var r=[a.get("utm_source")||i||"acesso direto"];return a.get("utm_medium")&&r.push(a.get("utm_medium")),e=r.join(" / "),w.set(t,e,!0),e}function R(t){return t.replace(/\s*\(origem:[^)]*\)\s*$/,"")+" (origem: "+D()+")"}function I(t){return"https://wa.me/"+l.whatsapp+"?text="+encodeURIComponent(R(t))}f('a[href*="wa.me/"]').forEach(function(t){var e;try{e=new URL(t.href)}catch{return}var a=e.searchParams.get("text")||`Ol\xE1, vim pelo site do Dr. Darlan N\xF3brega.
+(function(){"use strict";var m={whatsapp:"5583981353360",ga4:"",metaPixel:"",gtm:""},s=function(t,e){return(e||document).querySelector(t)},p=function(t,e){return Array.prototype.slice.call((e||document).querySelectorAll(t))},R=function(t){return Math.max(0,Math.min(1,t))},k=window.matchMedia("(prefers-reduced-motion: reduce)").matches,z=window.matchMedia("(hover: hover)").matches,E={get:function(t,e){try{return(e?sessionStorage:localStorage).getItem(t)}catch{return null}},set:function(t,e,a){try{(a?sessionStorage:localStorage).setItem(t,e)}catch{}}};window.dataLayer=window.dataLayer||[];function _(t,e){e=e||{},window.dataLayer.push(Object.assign({event:t},e)),typeof window.gtag=="function"&&window.gtag("event",t,e),typeof window.fbq=="function"&&window.fbq(t==="whatsapp_click"?"track":"trackCustom",t==="whatsapp_click"?"Contact":t,e)}var M=s("#year");M&&(M.textContent=new Date().getFullYear());function G(){var t="site_origin",e=E.get(t,!0);if(e)return e;var a=new URLSearchParams(location.search),n="";try{n=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):""}catch{}var i=[a.get("utm_source")||n||"acesso direto"];return a.get("utm_medium")&&i.push(a.get("utm_medium")),e=i.join(" / "),E.set(t,e,!0),e}function N(t){return t.replace(/\s*\(origem:[^)]*\)\s*$/,"")+" (origem: "+G()+")"}function P(t){return"https://wa.me/"+m.whatsapp+"?text="+encodeURIComponent(N(t))}p('a[href*="wa.me/"]').forEach(function(t){var e;try{e=new URL(t.href)}catch{return}var a=e.searchParams.get("text")||`Ol\xE1, vim pelo site do Dr. Darlan N\xF3brega.
 
-Quero saber os hor\xE1rios e o valor da consulta.`;t.href=I(a)}),(function(){var t=f(".term");if(!t.length)return;var e=document.createElement("div");e.className="tip",e.id="tip",e.setAttribute("role","tooltip"),document.body.appendChild(e);var a=null;function i(n){a&&a!==n&&a.setAttribute("aria-expanded","false"),a=n,e.textContent=n.getAttribute("data-tip"),e.classList.add("is-on"),n.setAttribute("aria-describedby","tip"),n.setAttribute("aria-expanded","true");var s=n.getBoundingClientRect(),u=e.offsetWidth,d=e.offsetHeight;e.style.left=Math.max(12,Math.min(window.innerWidth-u-12,s.left+s.width/2-u/2))+"px";var g=s.top-d-10;g<8&&(g=s.bottom+10),e.style.top=g+"px",v("termo_explicado",{termo:n.textContent})}function r(){a&&(a.removeAttribute("aria-describedby"),a.setAttribute("aria-expanded","false"),a=null),e.classList.remove("is-on")}t.forEach(function(n){n.setAttribute("aria-expanded","false"),n.addEventListener("pointerenter",function(s){s.pointerType==="mouse"&&i(n)}),n.addEventListener("pointerleave",function(s){s.pointerType==="mouse"&&r()}),n.addEventListener("focus",function(){i(n)}),n.addEventListener("blur",r),n.addEventListener("click",function(){i(n)})}),document.addEventListener("keydown",function(n){n.key==="Escape"&&r()}),document.addEventListener("click",function(n){n.target.closest(".term")||r()}),window.addEventListener("scroll",r,{passive:!0})})(),f('img[loading="lazy"]').forEach(function(t){var e=function(){t.classList.add("is-loaded")};t.complete&&t.naturalWidth?e():(t.addEventListener("load",e),t.addEventListener("error",e))}),(function(){var t=o("#checkGrid"),e=o("#checkCta"),a=o("#checkCount");if(!t||!e)return;var i="Ol\xE1, vim pelo site do Dr. Darlan N\xF3brega.",r="Quero saber os hor\xE1rios e o valor da consulta.",n="Marque o que combina com voc\xEA ou chame direto: a mensagem j\xE1 vai pronta.";function s(){var d=f("input:checked",t).map(function(E){return E.value}),g=i;if(d.length){var x=d.length>1?d.slice(0,-1).join(", ")+" e "+d.slice(-1):d[0];g+=" O que me trouxe at\xE9 aqui: "+x+"."}e.href=I(g+`
+Quero saber os hor\xE1rios e o valor da consulta.`;t.href=P(a)}),(function(){var t=p(".term");if(!t.length)return;var e=document.createElement("div");e.className="tip",e.id="tip",e.setAttribute("role","tooltip"),document.body.appendChild(e);var a=null;function n(r){a&&a!==r&&a.setAttribute("aria-expanded","false"),a=r,e.textContent=r.getAttribute("data-tip"),e.classList.add("is-on"),r.setAttribute("aria-describedby","tip"),r.setAttribute("aria-expanded","true");var u=r.getBoundingClientRect(),f=e.offsetWidth,o=e.offsetHeight;e.style.left=Math.max(12,Math.min(window.innerWidth-f-12,u.left+u.width/2-f/2))+"px";var h=u.top-o-10;h<8&&(h=u.bottom+10),e.style.top=h+"px",_("termo_explicado",{termo:r.textContent})}function i(){a&&(a.removeAttribute("aria-describedby"),a.setAttribute("aria-expanded","false"),a=null),e.classList.remove("is-on")}t.forEach(function(r){r.setAttribute("aria-expanded","false"),r.addEventListener("pointerenter",function(u){u.pointerType==="mouse"&&n(r)}),r.addEventListener("pointerleave",function(u){u.pointerType==="mouse"&&i()}),r.addEventListener("focus",function(){n(r)}),r.addEventListener("blur",i),r.addEventListener("click",function(){n(r)})}),document.addEventListener("keydown",function(r){r.key==="Escape"&&i()}),document.addEventListener("click",function(r){r.target.closest(".term")||i()}),window.addEventListener("scroll",i,{passive:!0})})(),p('img[loading="lazy"]').forEach(function(t){var e=function(){t.classList.add("is-loaded")};t.complete&&t.naturalWidth?e():(t.addEventListener("load",e),t.addEventListener("error",e))}),(function(){var t=s("#checkGrid"),e=s("#checkCta"),a=s("#checkCount");if(!t||!e)return;var n="Ol\xE1, vim pelo site do Dr. Darlan N\xF3brega.",i="Quero saber os hor\xE1rios e o valor da consulta.",r="Marque o que combina com voc\xEA ou chame direto: a mensagem j\xE1 vai pronta.";function u(){var o=p("input:checked",t).map(function(w){return w.value}),h=n;if(o.length){var d=o.length>1?o.slice(0,-1).join(", ")+" e "+o.slice(-1):o[0];h+=" O que me trouxe at\xE9 aqui: "+d+"."}e.href=P(h+`
 
-`+r),a.textContent=d.length?"Anotado. O que voc\xEA marcou vai na mensagem, e o Dr. Darlan avalia o seu caso na consulta. Marcar aqui n\xE3o \xE9 diagn\xF3stico.":n,w.set("checklist",JSON.stringify(d),!0)}try{var u=JSON.parse(w.get("checklist",!0)||"[]");f("input",t).forEach(function(d){u.indexOf(d.value)>-1&&(d.checked=!0)}),u.length&&s()}catch{}t.addEventListener("change",s)})(),f(".compare").forEach(function(t){var e=o(".compare__range",t),a=!1,i=function(){var r=Number(e.value);t.style.setProperty("--pos",r+"%"),e.setAttribute("aria-valuetext",r+"% antes, "+(100-r)+"% depois")};e.addEventListener("input",function(){i(),a||(a=!0,v("antes_depois_interacao",{caso:t.getAttribute("data-name")}))}),i()}),f(".faq-q").forEach(function(t){t.addEventListener("click",function(){var e=t.getAttribute("aria-expanded")==="true";f(".faq-q").forEach(function(a){a.setAttribute("aria-expanded","false"),a.closest(".faq-item").classList.remove("is-open")}),e||(t.setAttribute("aria-expanded","true"),t.closest(".faq-item").classList.add("is-open"),v("faq_aberto",{pergunta:t.textContent.trim().slice(0,80)}))})});var O=f(".reveal");if("IntersectionObserver"in window){var M=new IntersectionObserver(function(t){t.forEach(function(e){e.isIntersecting&&(e.target.classList.add("visible"),M.unobserve(e.target))})},{threshold:.12});O.forEach(function(t){M.observe(t)})}else O.forEach(function(t){t.classList.add("visible")});var p=o("#apresentacao"),y=o("#timeline"),S=o(".hero__stage"),P=o("#inicio"),L={expand:!0,timeline:!0,hero:!0};p&&!q&&(p.classList.add("expand--live"),p.style.setProperty("--p",0));function _(){var t=window.innerHeight,e;if(L.expand&&p&&p.classList.contains("expand--live")&&(e=p.getBoundingClientRect(),p.style.setProperty("--p",k(-e.top/((e.height-t)*.65)).toFixed(3))),L.timeline&&y){e=y.getBoundingClientRect();var a=t*.62;y.style.setProperty("--tp",k((a-e.top-26)/(e.height-52)).toFixed(3)),f(".tl-item",y).forEach(function(i){var r=o(".tl-node",i).getBoundingClientRect();i.classList.toggle("is-on",r.top+r.height/2<a)})}L.hero&&S&&!q&&S.style.setProperty("--par",k(window.scrollY/600).toFixed(3))}"IntersectionObserver"in window&&[["expand",p],["timeline",y],["hero",P]].forEach(function(t){t[1]&&new IntersectionObserver(function(e){L[t[0]]=e[0].isIntersecting,_()},{rootMargin:"120px 0px"}).observe(t[1])}),window.addEventListener("resize",_),(function(){var t=o("#expandCard"),e=o("#expandVideo"),a=o("#expandPlay");if(!(!t||!e||!a)){var i={};a.addEventListener("click",function(){if(!e.getAttribute("src")){var r=navigator.connection||{},n=window.matchMedia("(max-width: 680px)").matches||r.saveData;e.setAttribute("src",n&&e.dataset.srcSm||e.dataset.src)}t.classList.add("is-playing"),e.play().catch(function(){}),v("video_play")}),e.addEventListener("timeupdate",function(){if(e.duration){var r=Math.floor(e.currentTime/e.duration*4)*25;r>=25&&!i[r]&&(i[r]=1,v("video_progresso",{percentual:r}))}}),e.addEventListener("ended",function(){v("video_progresso",{percentual:100})})}})(),(function(){var t=o("#mapBox"),e=o("#mapLoad");!t||!e||e.addEventListener("click",function(){var a=document.createElement("iframe");a.title=t.getAttribute("data-title"),a.src=t.getAttribute("data-src"),a.referrerPolicy="no-referrer-when-downgrade",a.loading="lazy",t.replaceChildren(a),v("mapa_carregado")})})(),(function(){var t=o("#header"),e=o("#announce"),a=o("#progressBar"),i=o("#stickyCta"),r=o("#fab"),n=o("#agendar"),s=!1,u={};function d(){var c=window.scrollY;t.classList.toggle("is-scrolled",c>24),e.classList.toggle("is-hidden",c>24),_();var h=document.documentElement.scrollHeight-window.innerHeight,b=h>0?Math.min(1,c/h):0;a.style.transform="scaleX("+b+")",[25,50,75,100].forEach(function(m){b*100>=m-1&&!u[m]&&(u[m]=1,v("rolagem",{percentual:m}))}),s=!1}if(window.addEventListener("scroll",function(){s||(s=!0,requestAnimationFrame(d))},{passive:!0}),d(),"IntersectionObserver"in window){var g=!1,x=!1,E=function(){var c=g&&!x;i.classList.toggle("is-visible",c),r.classList.toggle("is-visible",c)};new IntersectionObserver(function(c){g=!c[0].isIntersecting,E()}).observe(P),new IntersectionObserver(function(c){x=c[0].isIntersecting,E()}).observe(n);var j=f(".header__nav a"),A={};j.forEach(function(c){A[c.getAttribute("href").slice(1)]=c});var B=new IntersectionObserver(function(c){c.forEach(function(h){var b=A[h.target.id];b&&h.isIntersecting&&(j.forEach(function(m){m.classList.remove("is-active"),m.removeAttribute("aria-current")}),b.classList.add("is-active"),b.setAttribute("aria-current","true"))})},{rootMargin:"-45% 0px -50% 0px"});Object.keys(A).forEach(function(c){var h=document.getElementById(c);h&&B.observe(h)})}})(),document.addEventListener("click",function(t){var e=t.target.closest("a[data-cta-call]");e&&v("ligacao_click",{cta_location:e.dataset.ctaCall})}),document.addEventListener("click",function(t){var e=t.target.closest("a[data-cta]");e&&(v("whatsapp_click",{cta_location:e.dataset.cta}),e.classList.contains("btn")&&/wa\.me/.test(e.href)&&(e.classList.add("is-loading"),setTimeout(function(){e.classList.remove("is-loading")},1400)))}),(function(){var t=l.ga4||l.metaPixel||l.gtm;if(!t)return;function e(){if(window.__analytics)return;window.__analytics=!0;function r(s){var u=document.createElement("script");u.async=!0,u.src=s,document.head.appendChild(u)}if(l.gtm&&(window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"}),r("https://www.googletagmanager.com/gtm.js?id="+l.gtm)),l.ga4&&(r("https://www.googletagmanager.com/gtag/js?id="+l.ga4),window.gtag=function(){window.dataLayer.push(arguments)},window.gtag("js",new Date),window.gtag("config",l.ga4)),l.metaPixel){var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n,n.loaded=!0,n.version="2.0",n.queue=[],r("https://connect.facebook.net/en_US/fbevents.js"),window.fbq("init",l.metaPixel),window.fbq("track","PageView")}}var a=w.get("consent");if(a==="granted"){e();return}if(a!=="denied"){var i=document.createElement("div");i.className="consent",i.setAttribute("role","dialog"),i.setAttribute("aria-label","Aviso de cookies"),i.innerHTML='<p>Usamos cookies de medi\xE7\xE3o para entender como o site \xE9 usado e melhorar o atendimento. Voc\xEA escolhe. Saiba mais na <a href="privacidade.html">pol\xEDtica de privacidade</a>.</p><div class="consent__actions"><button type="button" class="btn btn--primary" data-c="granted">Aceitar</button><button type="button" class="btn btn--ghost" data-c="denied">Recusar</button></div>',i.addEventListener("click",function(r){var n=r.target.closest("[data-c]");n&&(w.set("consent",n.getAttribute("data-c")),i.remove(),n.getAttribute("data-c")==="granted"&&e())}),document.body.appendChild(i)}})()})();
+`+i),a.textContent=o.length?"Anotado. O que voc\xEA marcou vai na mensagem, e o Dr. Darlan avalia o seu caso na consulta. Marcar aqui n\xE3o \xE9 diagn\xF3stico.":r,E.set("checklist",JSON.stringify(o),!0)}try{var f=JSON.parse(E.get("checklist",!0)||"[]");p("input",t).forEach(function(o){f.indexOf(o.value)>-1&&(o.checked=!0)}),f.length&&u()}catch{}t.addEventListener("change",u)})(),(function(){var t=s("#fxNoise");if(!t)return;var e=t.getContext("webgl",{antialias:!1,alpha:!1});if(!e)return;var a="attribute vec2 a_position;void main(){gl_Position=vec4(a_position,0.0,1.0);}",n=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+
+uniform vec3 u_colors[8];
+// Seven packed vectors + eight colour vectors = 15 fragment uniform vectors,
+// one below WebGL1's guaranteed minimum. Macros preserve the public u_* API.
+uniform vec4 u_scene;      // resolution.xy, time, colour count
+uniform vec4 u_shape;      // scale, intensity, paramA, warp
+uniform vec4 u_surface;    // detail, contrast, brightness, saturation
+uniform vec4 u_finish;     // hue, vignette, blur, grain
+uniform vec4 u_transform;  // seed, rotation, drift, OKLab toggle
+uniform vec4 u_space;      // offset.xy, pointer.xy
+uniform vec4 u_cursor;
+
+#define u_resolution u_scene.xy
+#define u_time u_scene.z
+#define u_colorCount u_scene.w
+#define u_scale u_shape.x
+#define u_intensity u_shape.y
+#define u_paramA u_shape.z
+#define u_warp u_shape.w
+#define u_detail u_surface.x
+#define u_contrast u_surface.y
+#define u_brightness u_surface.z
+#define u_saturation u_surface.w
+#define u_hue u_finish.x
+#define u_vignette u_finish.y
+#define u_blur u_finish.z
+#define u_grain u_finish.w
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+#define u_seed u_transform.x
+#else
+// Keep hash inputs inside mediump's guaranteed \xB12^14 range.
+#define u_seed mod(u_transform.x, 31.0)
+#endif
+#define u_rotate u_transform.y
+#define u_drift u_transform.z
+#define u_oklab u_transform.w
+#define u_offset u_space.xy
+#define u_mouse u_space.zw
+#define u_cursorPresence u_cursor.x
+#define u_cursorEffect u_cursor.y
+#define u_cursorStrength u_cursor.z
+#define u_cursorRadius u_cursor.w
+
+float hash21(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+// Even, un-structured white noise for film grain (Dave Hoskins hash12). The
+// multiply hash above is fine for value noise but shows a faint axis-aligned
+// mesh at integer fragment coords, which reads as a net over flat areas.
+float grainHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
+vec2 hash22(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  float n = sin(dot(p, vec2(41.0, 289.0)));
+  return fract(vec2(15731.743, 7892.321) * n);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+    u.y);
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = p * 2.03 + vec2(17.0, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+// --- OKLab colour mixing (perceptual), gated by u_oklab -----------------------
+vec3 srgbToLinear(vec3 c) {
+  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)),
+    step(0.04045, c));
+}
+vec3 linearToSrgb(vec3 c) {
+  // max() guards the sRGB branch: out-of-gamut OKLab interpolations can send a
+  // channel negative, and pow(negative, \u2026) is NaN which mix()/step() would
+  // then propagate. The linear branch clips such channels to 0 downstream.
+  return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
+    step(0.0031308, c));
+}
+vec3 linToOklab(vec3 c) {
+  float l = 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b;
+  float m = 0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b;
+  float s = 0.0883024619 * c.r + 0.2817188376 * c.g + 0.6299787005 * c.b;
+  l = pow(max(l, 0.0), 1.0 / 3.0);
+  m = pow(max(m, 0.0), 1.0 / 3.0);
+  s = pow(max(s, 0.0), 1.0 / 3.0);
+  return vec3(
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s);
+}
+vec3 oklabToLin(vec3 c) {
+  float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+  float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+  float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+  l = l * l * l; m = m * m * m; s = s * s * s;
+  return vec3(
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
+}
+vec3 mixColour(vec3 a, vec3 b, float t) {
+  if (u_oklab > 0.5) {
+    vec3 la = linToOklab(srgbToLinear(a));
+    vec3 lb = linToOklab(srgbToLinear(b));
+    return clamp(linearToSrgb(oklabToLin(mix(la, lb, t))), 0.0, 1.0);
+  }
+  return mix(a, b, t);
+}
+
+// Mix through the recipe colours; x is clamped to 0..1. WebGL1 forbids
+// dynamic uniform indexing in fragment shaders, hence the constant loop.
+vec3 palette(float x) {
+  float n = max(u_colorCount - 1.0, 1.0);
+  float f = clamp(x, 0.0, 1.0) * n;
+  vec3 col = u_colors[0];
+  for (int i = 0; i < 7; i++) {
+    if (float(i) < n)
+      col = mixColour(col, u_colors[i + 1],
+        smoothstep(0.0, 1.0, clamp(f - float(i), 0.0, 1.0)));
+  }
+  return col;
+}
+
+vec3 hueRotate(vec3 col, float a) {
+  const mat3 toYIQ = mat3(0.299, 0.596, 0.211,
+                          0.587, -0.274, -0.523,
+                          0.114, -0.322, 0.312);
+  const mat3 toRGB = mat3(1.0, 1.0, 1.0,
+                          0.956, -0.272, -1.106,
+                          0.621, -0.647, 1.703);
+  vec3 yiq = toYIQ * col;
+  float ca = cos(a), sa = sin(a);
+  yiq = vec3(yiq.x, yiq.y * ca - yiq.z * sa, yiq.y * sa + yiq.z * ca);
+  return toRGB * yiq;
+}
+
+vec3 shade(vec2 uv, vec2 p, float t) {
+  vec2 q = p * (1.6 + u_intensity * 2.4);
+  float field = 0.0;
+  float weight = 0.55;
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    q += vec2(
+      sin(q.y * (1.7 + fi * 0.09) + t * (0.35 + fi * 0.04) + u_seed),
+      cos(q.x * (1.5 + fi * 0.11) - t * (0.28 + fi * 0.03))
+    ) * (0.22 + u_intensity * 0.14);
+    float filaments = abs(sin(q.x + q.y + fi * 0.72));
+    field += weight / (0.08 + filaments);
+    weight *= 0.62;
+    q = q.yx * vec2(-1.08, 1.04);
+  }
+  float glow = 1.0 - exp(-field * (0.018 + u_paramA * 0.04));
+  return palette(clamp(glow, 0.0, 1.0));
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+  vec2 screenUv = uv;
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy)
+    / min(u_resolution.x, u_resolution.y);
+  float cursorMask = 0.0;
+
+  // Cursor modes 1\u20133 are local distortions. Push shifts the same screen-space
+  // coordinates before field transforms, so Zoom/Rotate don't change its feel.
+  if (u_cursorPresence > 0.001) {
+    // u_mouse is normalized to -1..1 in canvas space. Convert it to the same
+    // aspect-corrected screen space as p so effects stay under the cursor.
+    vec2 cursor = (0.5 * u_mouse * u_resolution.xy)
+      / min(u_resolution.x, u_resolution.y);
+    vec2 cursorDelta = p - cursor;
+    if (u_cursorEffect < 0.5) {
+      p += cursor * u_cursorPresence * u_cursorStrength * 0.55;
+    } else {
+      float cursorDistance = length(cursorDelta);
+      vec2 cursorDirection = cursorDelta / max(cursorDistance, 0.0001);
+      cursorMask = u_cursorPresence
+        * (1.0 - smoothstep(0.0, u_cursorRadius, cursorDistance));
+      if (u_cursorEffect < 1.5) {
+        p -= cursorDirection * cursorMask * u_cursorStrength * 0.24;
+      } else if (u_cursorEffect < 2.5) {
+        float cursorAngle = cursorMask * u_cursorStrength * 2.2;
+        float cc = cos(cursorAngle), cs = sin(cursorAngle);
+        p = cursor + mat2(cc, -cs, cs, cc) * cursorDelta;
+      } else if (u_cursorEffect < 3.5) {
+        float ripple = sin(
+          cursorDistance / max(u_cursorRadius, 0.001) * 18.0 - u_time * 5.0);
+        p -= cursorDirection * ripple * cursorMask * u_cursorStrength * 0.07;
+      }
+    }
+  }
+
+  // Keep presets that read uv (rather than p) in the same warped space.
+  uv = p * min(u_resolution.x, u_resolution.y) / u_resolution.xy + 0.5;
+  p *= u_scale;
+  // Field transform: rotate, pan, pointer push, slow drift.
+  if (abs(u_rotate) > 0.0001) {
+    float cr = cos(u_rotate), sr = sin(u_rotate);
+    p = mat2(cr, -sr, sr, cr) * p;
+  }
+  p += u_offset;
+  if (u_drift > 0.0001)
+    p += u_drift * vec2(sin(u_time * 0.31), cos(u_time * 0.23));
+  // Organic domain warp.
+  if (u_warp > 0.0) {
+    p += u_warp * (vec2(
+      fbm(p * u_detail + u_seed),
+      fbm(p * u_detail + vec2(5.2, 1.3))) - 0.5);
+  }
+  // Shade, with an optional soft 5-tap blur.
+  vec3 col;
+  if (u_blur > 0.0) {
+    float e = u_blur;
+    float pe = e * u_scale;
+    vec2 uvE = vec2(e) * min(u_resolution.x, u_resolution.y) / u_resolution.xy;
+    col  = shade(uv, p, u_time) * 0.36;
+    col += shade(uv + vec2(uvE.x, 0.0), p + vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv - vec2(uvE.x, 0.0), p - vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv + vec2(0.0, uvE.y), p + vec2(0.0, pe), u_time) * 0.16;
+    col += shade(uv - vec2(0.0, uvE.y), p - vec2(0.0, pe), u_time) * 0.16;
+  } else {
+    col = shade(uv, p, u_time);
+  }
+  // Post: contrast, saturation, hue, brightness, vignette, grain.
+  if (abs(u_contrast - 1.0) > 0.0001)
+    col = (col - 0.5) * u_contrast + 0.5;
+  if (abs(u_saturation - 1.0) > 0.0001) {
+    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(vec3(luma), col, u_saturation);
+  }
+  if (abs(u_hue) > 0.0001)
+    col = hueRotate(col, u_hue);
+  if (abs(u_brightness) > 0.0001)
+    col += u_brightness;
+  if (u_vignette > 0.0001) {
+    float vd = length(screenUv - 0.5) * 1.41421356;
+    col *= 1.0 - u_vignette * smoothstep(0.35, 1.0, vd);
+  }
+  if (u_cursorPresence > 0.001 && u_cursorEffect > 3.5)
+    col += (vec3(0.18) + col * 0.12) * cursorMask * u_cursorStrength;
+  if (u_grain > 0.0001)
+    col += (grainHash(
+      gl_FragCoord.xy + vec2(u_seed * 17.0, u_seed * 31.0)) - 0.5) * u_grain;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;function i(l,v){var x=e.createShader(l);return e.shaderSource(x,v),e.compileShader(x),x}var r=e.createProgram();if(e.attachShader(r,i(e.VERTEX_SHADER,a)),e.attachShader(r,i(e.FRAGMENT_SHADER,n)),e.linkProgram(r),!e.getProgramParameter(r,e.LINK_STATUS)){t.style.display="none";return}e.useProgram(r);var u=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,u),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW);var f=e.getAttribLocation(r,"a_position");e.enableVertexAttribArray(f),e.vertexAttribPointer(f,2,e.FLOAT,!1,0,0);var o=function(l){return e.getUniformLocation(r,l)},h=o("u_scene");e.uniform3fv(o("u_colors"),new Float32Array([.04,.07,.14,1,.855,.475,.78,.62,.25,.06,.1,.2,.06,.1,.2,.06,.1,.2,.06,.1,.2,.06,.1,.2])),e.uniform4f(o("u_shape"),1.48,.52,.51,.186),e.uniform4f(o("u_surface"),2.752,1.005,0,1),e.uniform4f(o("u_finish"),0,0,0,.032),e.uniform4f(o("u_transform"),1,.6458,0,0),e.uniform4f(o("u_space"),0,0,0,0),e.uniform4f(o("u_cursor"),0,2,.65,.46);var d=0,w=!1,y=!document.hidden,A=performance.now();function I(){var l=t.getBoundingClientRect(),v=Math.min(1,Math.sqrt(12e5/Math.max(1,l.width*l.height))),x=Math.max(1,Math.round(l.width*v)),C=Math.max(1,Math.round(l.height*v));(t.width!==x||t.height!==C)&&(t.width=x,t.height=C,e.viewport(0,0,x,C))}function c(l){d=0,I(),e.uniform4f(h,t.width,t.height,(l-A)/1e3*.822,4),e.drawArrays(e.TRIANGLES,0,3),!k&&w&&y&&(d=requestAnimationFrame(c))}function g(){!d&&w&&y&&(d=requestAnimationFrame(c))}new IntersectionObserver(function(l){w=l[0].isIntersecting,w?g():d&&(cancelAnimationFrame(d),d=0)}).observe(t),document.addEventListener("visibilitychange",function(){y=!document.hidden,y?g():d&&(cancelAnimationFrame(d),d=0)}),window.addEventListener("resize",function(){k&&requestAnimationFrame(c)})})(),p(".compare").forEach(function(t){var e=s(".compare__range",t),a=!1,n=function(){var i=Number(e.value);t.style.setProperty("--pos",i+"%"),e.setAttribute("aria-valuetext",i+"% antes, "+(100-i)+"% depois")};e.addEventListener("input",function(){n(),a||(a=!0,_("antes_depois_interacao",{caso:t.getAttribute("data-name")}))}),n()}),p(".faq-q").forEach(function(t){t.addEventListener("click",function(){var e=t.getAttribute("aria-expanded")==="true";p(".faq-q").forEach(function(a){a.setAttribute("aria-expanded","false"),a.closest(".faq-item").classList.remove("is-open")}),e||(t.setAttribute("aria-expanded","true"),t.closest(".faq-item").classList.add("is-open"),_("faq_aberto",{pergunta:t.textContent.trim().slice(0,80)}))})});var O=p(".reveal");if("IntersectionObserver"in window){var T=new IntersectionObserver(function(t){t.forEach(function(e){e.isIntersecting&&(e.target.classList.add("visible"),T.unobserve(e.target))})},{threshold:.12});O.forEach(function(t){T.observe(t)})}else O.forEach(function(t){t.classList.add("visible")});var b=s("#apresentacao"),L=s("#timeline"),F=s(".hero__stage"),D=s("#inicio"),q={expand:!0,timeline:!0,hero:!0};b&&!k&&(b.classList.add("expand--live"),b.style.setProperty("--p",0));function S(){var t=window.innerHeight,e;if(q.expand&&b&&b.classList.contains("expand--live")&&(e=b.getBoundingClientRect(),b.style.setProperty("--p",R(-e.top/((e.height-t)*.65)).toFixed(3))),q.timeline&&L){e=L.getBoundingClientRect();var a=t*.62;L.style.setProperty("--tp",R((a-e.top-26)/(e.height-52)).toFixed(3)),p(".tl-item",L).forEach(function(n){var i=s(".tl-node",n).getBoundingClientRect();n.classList.toggle("is-on",i.top+i.height/2<a)})}q.hero&&F&&!k&&F.style.setProperty("--par",R(window.scrollY/600).toFixed(3))}"IntersectionObserver"in window&&[["expand",b],["timeline",L],["hero",D]].forEach(function(t){t[1]&&new IntersectionObserver(function(e){q[t[0]]=e[0].isIntersecting,S()},{rootMargin:"120px 0px"}).observe(t[1])}),window.addEventListener("resize",S),(function(){var t=s("#expandCard"),e=s("#expandVideo"),a=s("#expandPlay");if(!(!t||!e||!a)){var n={};a.addEventListener("click",function(){if(!e.getAttribute("src")){var i=navigator.connection||{},r=window.matchMedia("(max-width: 680px)").matches||i.saveData;e.setAttribute("src",r&&e.dataset.srcSm||e.dataset.src)}t.classList.add("is-playing"),e.play().catch(function(){}),_("video_play")}),e.addEventListener("timeupdate",function(){if(e.duration){var i=Math.floor(e.currentTime/e.duration*4)*25;i>=25&&!n[i]&&(n[i]=1,_("video_progresso",{percentual:i}))}}),e.addEventListener("ended",function(){_("video_progresso",{percentual:100})})}})(),(function(){var t=s("#mapBox"),e=s("#mapLoad");!t||!e||e.addEventListener("click",function(){var a=document.createElement("iframe");a.title=t.getAttribute("data-title"),a.src=t.getAttribute("data-src"),a.referrerPolicy="no-referrer-when-downgrade",a.loading="lazy",t.replaceChildren(a),_("mapa_carregado")})})(),(function(){var t=s("#header"),e=s("#announce"),a=s("#progressBar"),n=s("#stickyCta"),i=s("#fab"),r=s("#agendar"),u=!1,f={};function o(){var c=window.scrollY;t.classList.toggle("is-scrolled",c>24),e.classList.toggle("is-hidden",c>24),S();var g=document.documentElement.scrollHeight-window.innerHeight,l=g>0?Math.min(1,c/g):0;a.style.transform="scaleX("+l+")",[25,50,75,100].forEach(function(v){l*100>=v-1&&!f[v]&&(f[v]=1,_("rolagem",{percentual:v}))}),u=!1}if(window.addEventListener("scroll",function(){u||(u=!0,requestAnimationFrame(o))},{passive:!0}),o(),"IntersectionObserver"in window){var h=!1,d=!1,w=function(){var c=h&&!d;n.classList.toggle("is-visible",c),i.classList.toggle("is-visible",c)};new IntersectionObserver(function(c){h=!c[0].isIntersecting,w()}).observe(D),new IntersectionObserver(function(c){d=c[0].isIntersecting,w()}).observe(r);var y=p(".header__nav a"),A={};y.forEach(function(c){A[c.getAttribute("href").slice(1)]=c});var I=new IntersectionObserver(function(c){c.forEach(function(g){var l=A[g.target.id];l&&g.isIntersecting&&(y.forEach(function(v){v.classList.remove("is-active"),v.removeAttribute("aria-current")}),l.classList.add("is-active"),l.setAttribute("aria-current","true"))})},{rootMargin:"-45% 0px -50% 0px"});Object.keys(A).forEach(function(c){var g=document.getElementById(c);g&&I.observe(g)})}})(),document.addEventListener("click",function(t){var e=t.target.closest("a[data-cta-call]");e&&_("ligacao_click",{cta_location:e.dataset.ctaCall})}),document.addEventListener("click",function(t){var e=t.target.closest("a[data-cta]");e&&(_("whatsapp_click",{cta_location:e.dataset.cta}),e.classList.contains("btn")&&/wa\.me/.test(e.href)&&(e.classList.add("is-loading"),setTimeout(function(){e.classList.remove("is-loading")},1400)))}),(function(){var t=m.ga4||m.metaPixel||m.gtm;if(!t)return;function e(){if(window.__analytics)return;window.__analytics=!0;function i(u){var f=document.createElement("script");f.async=!0,f.src=u,document.head.appendChild(f)}if(m.gtm&&(window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"}),i("https://www.googletagmanager.com/gtm.js?id="+m.gtm)),m.ga4&&(i("https://www.googletagmanager.com/gtag/js?id="+m.ga4),window.gtag=function(){window.dataLayer.push(arguments)},window.gtag("js",new Date),window.gtag("config",m.ga4)),m.metaPixel){var r=window.fbq=function(){r.callMethod?r.callMethod.apply(r,arguments):r.queue.push(arguments)};r.push=r,r.loaded=!0,r.version="2.0",r.queue=[],i("https://connect.facebook.net/en_US/fbevents.js"),window.fbq("init",m.metaPixel),window.fbq("track","PageView")}}var a=E.get("consent");if(a==="granted"){e();return}if(a!=="denied"){var n=document.createElement("div");n.className="consent",n.setAttribute("role","dialog"),n.setAttribute("aria-label","Aviso de cookies"),n.innerHTML='<p>Usamos cookies de medi\xE7\xE3o para entender como o site \xE9 usado e melhorar o atendimento. Voc\xEA escolhe. Saiba mais na <a href="privacidade.html">pol\xEDtica de privacidade</a>.</p><div class="consent__actions"><button type="button" class="btn btn--primary" data-c="granted">Aceitar</button><button type="button" class="btn btn--ghost" data-c="denied">Recusar</button></div>',n.addEventListener("click",function(i){var r=i.target.closest("[data-c]");r&&(E.set("consent",r.getAttribute("data-c")),n.remove(),r.getAttribute("data-c")==="granted"&&e())}),document.body.appendChild(n)}})()})();
