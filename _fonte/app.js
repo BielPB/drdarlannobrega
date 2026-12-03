@@ -454,6 +454,33 @@ void main() {
     window.addEventListener('resize', function () { if (reduceMotion) requestAnimationFrame(draw); });
   })();
 
+  /* ── Fade por rolagem: textos aparecem aos poucos conforme a página desce ── */
+  (function () {
+    if (reduceMotion) return;
+    var sel = 'main .eyebrow, main h2, main h3, main p, main dt, main dd, main li, main .mirror__close';
+    var els = $$(sel).filter(function (el) {
+      if (el.closest('.hero, .expand, .faq-a, .trust, .check-card, .tl-item > .tl-node, .compare')) return false;
+      if (el.tagName === 'LI' && (el.querySelector('p, h3') || el.classList.contains('tl-item'))) return false;
+      if (el.parentElement && el.parentElement.closest('p, li') && el.tagName !== 'LI') return false;
+      return true;
+    });
+    var ticking = false;
+    function apply() {
+      ticking = false;
+      var vh = window.innerHeight || 800, start = vh * .94, span = vh * .26;
+      for (var i = 0; i < els.length; i++) {
+        var top = els[i].getBoundingClientRect().top;
+        var t = clamp01((start - top) / span);
+        els[i].style.opacity = t < 1 ? t.toFixed(3) : '';
+        els[i].style.transform = t < 1 ? 'translate3d(0,' + ((1 - t) * 16).toFixed(1) + 'px,0)' : '';
+      }
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    apply();
+  })();
+
   /* ── Comparador antes/depois ── */
   $$('.compare').forEach(function (box) {
     var range = $('.compare__range', box), used = false;

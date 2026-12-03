@@ -27,13 +27,13 @@ button { font: inherit; }
   --navy: #0D1F3C; --navy2: #1A3A6B; --navy3: #07121F;
   --gold: #C9A84C; --gold2: #E8C96A; --gold-ink: #7F6119;
   --sky: #8DB8FF;            /* acento secundário: foco, seleção e estados informativos */
-  --white: #FFFFFF; --ivory: #F6F1E9;
+  --white: #FFFFFF; --ivory: #E3EBF6;
 
   /* semânticos (mudam no modo escuro) */
   --bg: #FFFFFF;
   --bg-alt: var(--ivory);
   --surface: #FFFFFF;
-  --border: #E4DED2;
+  --border: #D3DDEC;
   --heading: var(--navy);
   --text: #1C2638;
   --muted: #4A5670;
@@ -103,7 +103,7 @@ em { font-style: normal; }
 #agendar  { background: linear-gradient(180deg, var(--navy) 0%, var(--navy3) 100%); }
 #apresentacao { background: var(--navy3); }
 
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 18px; }
+.eyebrow { display: flex; justify-content: center; text-align: center; align-items: center; gap: 10px; font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 18px; }
 /* rótulos em caixa-alta (subtítulos): mesma fonte dos botões */
 .eyebrow, .check-group, .area-card__kicker, .sobre__spec, .expand__facts dt, footer h3 { font-family: var(--ff-btn); font-weight: 600; }
 .sec-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
@@ -232,7 +232,7 @@ em { font-style: normal; }
 
 /* ─── ABORDAGEM ─── */
 .section.section--approach { padding-bottom: 0; position: relative; isolation: isolate; overflow: hidden; }
-.fx-noise { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; mix-blend-mode: screen; opacity: .16; }
+.fx-noise { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; mix-blend-mode: screen; opacity: .045; }
 .section--approach > .container { position: relative; z-index: 1; }
 .approach { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: end; }
 .approach__copy { padding-bottom: 96px; }
@@ -279,7 +279,7 @@ em { font-style: normal; }
 /* ─── SOBRE ─── */
 .sobre { display: grid; grid-template-columns: 400px 1fr; gap: 88px; align-items: start; }
 .sobre__photo { position: relative; }
-.sobre__stage { position: relative; aspect-ratio: 4/5; display: flex; align-items: flex-end; justify-content: center; background: var(--navy); overflow: hidden; }
+.sobre__stage { position: relative; display: flex; align-items: flex-end; justify-content: center; background: var(--navy); overflow: hidden; padding-top: 72px; }
 .sobre__card { display: none; }
 .sobre__doctor { position: relative; z-index: 1; width: 100%; height: auto; }
 .sobre__text { padding-top: 8px; }
@@ -723,3 +723,63 @@ footer { contain-intrinsic-size: auto 380px; }
         *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .js img[loading="lazy"] { opacity: 1; }
 }
+
+
+/* ─── AJUSTES: azul no lugar do bege, ouro só em botão e subtítulo, centralização, fade por rolagem ─── */
+h2 { text-align: center; }
+.sobre__text .eyebrow, .sobre__name { text-align: center; }
+.sobre__text .eyebrow { justify-content: center; }
+.why .eyebrow, .why h2 { text-align: center; }
+.approach__lead, .faq__side p, .clinica__text { text-align: center; margin-inline: auto; }
+.approach__copy .eyebrow, .faq__side .eyebrow, .clinica .eyebrow { justify-content: center; }
+
+.trust__card { border-top-color: var(--navy2); }
+.mirror__block, .contrast__col--yes { border-top-color: var(--navy2); }
+.contrast__col--yes li::before { background: var(--navy2); }
+.why .why__q { border-left-color: var(--navy2); }
+.area-card:nth-child(4):not(.area-card--featured) { border-top-color: var(--navy2); }
+.area-card:hover, .tl-card:hover, .case:hover { border-color: rgba(26,58,107,.4); }
+.timeline::after { background: var(--navy2); }
+.tl-item.is-on .tl-node { color: #fff; border-color: var(--navy2); }
+.faq-item.is-open { box-shadow: inset 3px 0 0 var(--navy2); }
+.faq-q[aria-expanded="true"] .faq-arrow { background: var(--navy2); color: #fff; }
+.check-card:hover .check-card__body, .check-card input:checked + .check-card__body { border-color: var(--navy2); }
+.check-card input:checked + .check-card__body .check-card__icon { background: rgba(141,184,255,.2); color: var(--sky); }
+.check-card input:checked + .check-card__body .check-card__tick { background: var(--sky); border-color: var(--sky); }
+.pillar__num { color: var(--sky); }
+.pillar:hover { border-color: rgba(141,184,255,.45); }
+.expand__facts div { border-left-color: rgba(141,184,255,.5); }
+.expand__facts dt { color: var(--sky); }
+.header__nav a.is-active, .header__nav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
+.progress i { background: var(--sky); }
+.clinica__address, .clinica__shot, .clinica__map, .cta-card { border-color: rgba(141,184,255,.28); }
+.area-card--featured { --accent-ink: var(--sky); }
+.area-card--featured li .icon { background: rgba(141,184,255,.2); }
+.legal__note { border-left-color: var(--navy2); }
+
+/* fade por rolagem: o texto aparece aos poucos conforme a página desce */
+.js .reveal { opacity: 1; transform: none; transition: none; }
+
+@media (max-width: 680px) {
+  main, footer { text-align: center; }
+  h1, h2, h3, p, dt, dd, li { text-align: center; }
+  .eyebrow { justify-content: center; }
+  .trust__item, .mirror__block, .contrast__col, .tl-card, .faq__help { text-align: center; }
+  .why .why__q { border-left: 0; padding: 18px 0 0; border-top: 3px solid var(--navy2); }
+  .contrast li { padding-left: 0; }
+  .contrast li::before { display: none; }
+  .contrast li + li { border-top: 1px solid var(--border); padding-top: 14px; }
+  .sobre__facts > div { justify-items: center; }
+  .sobre__text .btn, .section__cta .btn, .check-action .btn { display: flex; width: 100%; margin-inline: auto; }
+  .expand__facts div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(141,184,255,.4); padding-top: 12px; }
+  .clinica__links, .cta-final__meta { justify-content: center; }
+  .cta-final__meta { flex-direction: column; align-items: center; }
+  .clinica__address { text-align: center; }
+  .faq-a p, .faq__help p { margin-inline: auto; }
+}
+
+.sobre__text { text-align: center; }
+.sobre__text p { margin-inline: auto; }
+.sobre__facts { margin-inline: auto; text-align: left; }
+.sobre__text .btn { margin-inline: auto; }
+@media (max-width: 680px) { .sobre__facts { text-align: center; } .sobre__facts dt, .sobre__facts dd { text-align: center; } }
