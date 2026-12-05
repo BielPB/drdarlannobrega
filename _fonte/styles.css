@@ -114,7 +114,7 @@ em { font-style: normal; }
 
 /* Foco visível e consistente em todos os componentes */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-.btn:focus-visible { outline-offset: 3px; border-radius: 2px; }
+.btn:focus-visible { outline-offset: 8px; border-radius: 4px; }
 .check-card input:focus-visible + .check-card__body { outline: 3px solid var(--focus); outline-offset: 3px; }
 .compare__range:focus-visible ~ .compare__handle .compare__knob { outline: 3px solid var(--focus); outline-offset: 3px; }
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--gold); color: var(--navy); font-weight: 600; padding: 12px 18px; border-radius: 8px; text-decoration: none; transition: top .2s; }
@@ -124,40 +124,47 @@ em { font-style: normal; }
 .progress i { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* ─── BOTÕES ───
-   Formato medido sobre _fonte/referencias/botao-modelo.png: cantos chanfrados (superior esquerdo e inferior direito)
-   e entalhes côncavos nos outros dois lados. Tudo escala com --h (altura do botão). */
+   Retângulo com cantos levemente suavizados. Ao passar o mouse: zoom suave.
+   Uma linha fina percorre o contorno o tempo todo (::after), chamando atenção sem gritar. */
+@property --btn-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .btn, .fab {
   --h: 54px;
-  --cx: calc(var(--h) * .68); --cy: calc(var(--h) * .62);
-  --rr: calc(var(--h) * .425); --bite: calc(var(--h) * .35);
-  --btn-bg: var(--gold); --btn-ink: var(--navy); --btn-bg-hover: var(--gold2);
+  --btn-bg: var(--gold); --btn-ink: var(--navy); --btn-bg-hover: var(--gold2); --btn-line: var(--gold);
   position: relative; isolation: isolate;
 }
 .btn::before, .fab::before {
-  content: ''; position: absolute; z-index: -1; inset: 0; background: var(--btn-bg);
-  clip-path: polygon(var(--cx) 0, 100% 0, 100% calc(100% - var(--cy)), calc(100% - var(--cx)) 100%, 0 100%, 0 var(--cy));
-  -webkit-mask-image: radial-gradient(circle var(--rr) at calc(0px - var(--bite)) 86%, transparent 98%, #000 100%), radial-gradient(circle var(--rr) at calc(100% + var(--bite)) 14%, transparent 98%, #000 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(circle var(--rr) at calc(0px - var(--bite)) 86%, transparent 98%, #000 100%), radial-gradient(circle var(--rr) at calc(100% + var(--bite)) 14%, transparent 98%, #000 100%);
-  mask-composite: intersect;
-  transition: background .25s ease, transform .25s var(--ease);
+  content: ''; position: absolute; z-index: -1; inset: 0; background: var(--btn-bg); border-radius: 3px;
+  box-shadow: 0 6px 18px -10px rgba(0,0,0,.45);
+  transition: background .3s ease, box-shadow .3s ease;
 }
+.btn::after {
+  content: ''; position: absolute; z-index: -2; inset: -5px; border-radius: 6px; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--btn-ang), transparent 0deg, transparent 200deg, color-mix(in srgb, var(--btn-line) 45%, transparent) 290deg, var(--btn-line) 352deg, transparent 360deg), color-mix(in srgb, var(--btn-line) 18%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: btn-trace 3.2s linear infinite;
+  transition: inset .3s var(--ease), opacity .3s ease;
+}
+@keyframes btn-trace { to { --btn-ang: 360deg; } }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: var(--h); padding: 11px calc(var(--h) * .4 + 4px);
+  min-height: var(--h); padding: 11px calc(var(--h) * .5 + 6px);
   font-family: var(--ff-btn); font-size: var(--fs-sm); font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; text-align: center;
-  color: var(--btn-ink); cursor: pointer; text-decoration: none; background: none; border: 0; border-radius: 0;
-  transition: color .25s ease;
+  color: var(--btn-ink); cursor: pointer; text-decoration: none; background: none; border: 0; border-radius: 3px;
+  transform: translateZ(0) scale(1); transition: color .25s ease, transform .35s var(--ease);
 }
-.btn:hover::before, .fab:hover::before { background: var(--btn-bg-hover); transform: translateY(-2px); }
-.btn:active::before { transform: translateY(1px); transition-duration: .08s; }
+.btn:hover { transform: translateZ(0) scale(1.045); }
+.btn:hover::before, .fab:hover::before { background: var(--btn-bg-hover); box-shadow: 0 14px 30px -14px rgba(0,0,0,.55); }
+.btn:hover::after { inset: -6px; animation-duration: 2.2s; }
+.btn:active { transform: translateZ(0) scale(.98); transition-duration: .08s; }
 .btn--lg { --h: 64px; font-size: var(--fs-md); padding-inline: calc(var(--h) * .42 + 6px); }
 .btn--sm { --h: 42px; font-size: var(--fs-xs); padding-block: 6px; }
 .btn--primary { --btn-bg: var(--gold); --btn-ink: var(--navy); --btn-bg-hover: var(--gold2); }
-.btn--ghost { --btn-bg: rgba(255,255,255,.1); --btn-ink: var(--white); --btn-bg-hover: rgba(255,255,255,.2); }
+.btn--ghost { --btn-bg: rgba(255,255,255,.1); --btn-ink: var(--white); --btn-bg-hover: rgba(255,255,255,.2); --btn-line: rgba(255,255,255,.7); }
 .btn--ghost:hover { color: var(--gold2); }
 .btn--ghost[href*="instagram"] { text-transform: none; letter-spacing: .02em; }
-.btn--outline { --btn-bg: var(--navy); --btn-ink: var(--white); --btn-bg-hover: var(--navy2); }
+.btn--outline { --btn-bg: var(--navy); --btn-ink: var(--white); --btn-bg-hover: var(--navy2); --btn-line: var(--navy2); }
 /* estado "abrindo o WhatsApp" */
 .btn.is-loading { pointer-events: none; }
 .btn.is-loading::before { animation: pulse .7s ease-in-out infinite alternate; }
@@ -840,3 +847,10 @@ h2 { text-align: center; }
 .hero__title, .hero__sub, .hero__micro { text-align: center; margin-inline: auto; }
 .hero__cta-group { justify-content: center; }
 @media (max-width: 680px) { .hero__cta-group .btn { width: auto; } }
+
+/* consentimento: botões sem linha animada */
+.consent .btn::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .btn::after { animation: none; }
+  .btn, .btn:hover { transform: none; }
+}
