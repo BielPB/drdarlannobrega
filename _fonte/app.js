@@ -425,31 +425,24 @@ void main() {
     window.addEventListener('resize', function () { if (reduceMotion) requestAnimationFrame(draw); });
   })();
 
-  /* ── Fade por rolagem: textos aparecem aos poucos conforme a página desce ── */
+  /* ── Fade ao entrar na tela: cada texto aparece uma vez e fica ── */
   (function () {
-    if (reduceMotion) return;
-    var sel = 'main .eyebrow, main h2, main h3, main p, main dt, main dd, main li, main .mirror__close';
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var sel = 'main .eyebrow, main h2, main h3, main p, main dt, main dd, main li, main .btn';
     var els = $$(sel).filter(function (el) {
-      if (el.closest('.hero, .expand, .faq-a, .trust, .check-card, .tl-item > .tl-node, .compare')) return false;
-      if (el.tagName === 'LI' && (el.querySelector('p, h3') || el.classList.contains('tl-item'))) return false;
-      if (el.parentElement && el.parentElement.closest('p, li') && el.tagName !== 'LI') return false;
-      return true;
+      if (el.closest('.hero, .expand, .faq-a, .compare')) return false;
+      if (el.tagName === 'LI' && el.querySelector('p, h3')) return false;
+      if (el.parentElement && el.parentElement.closest('p, li, dt, dd') ) return false;
+      return el.getBoundingClientRect().top > window.innerHeight * .9;
     });
-    var ticking = false;
-    function apply() {
-      ticking = false;
-      var vh = window.innerHeight || 800, start = vh * .94, span = vh * .26;
-      for (var i = 0; i < els.length; i++) {
-        var top = els[i].getBoundingClientRect().top;
-        var t = clamp01((start - top) / span);
-        els[i].style.opacity = t < 1 ? t.toFixed(3) : '';
-        els[i].style.transform = t < 1 ? 'translate3d(0,' + ((1 - t) * 16).toFixed(1) + 'px,0)' : '';
-      }
-    }
-    function req() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
-    window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req);
-    apply();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { el.classList.add('fx-in'); io.observe(el); });
   })();
 
   /* ── Comparador antes/depois ── */
@@ -489,7 +482,7 @@ void main() {
   } else { reveals.forEach(function (el) { el.classList.add('visible'); }); }
 
   /* ── Efeitos ligados à rolagem: só calculam quando a seção está na tela ── */
-  var expandSec = $('#apresentacao'), timeline = $('#timeline'), stage = $('.hero__stage'), heroEl = $('#inicio');
+  var expandSec = $('#apresentacao'), timeline = null, stage = $('.hero__stage'), heroEl = $('#inicio');
   var vis = { expand: true, timeline: true, hero: true };
   if (expandSec && !reduceMotion) { expandSec.classList.add('expand--live'); expandSec.style.setProperty('--p', 0); }
   function scrollFx() {
@@ -571,10 +564,17 @@ void main() {
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     onScroll();
     if (!('IntersectionObserver' in window)) return;
-    var pastHero = false, atFinal = false;
-    var sync = function () { var show = pastHero && !atFinal; sticky.classList.toggle('is-visible', show); };
+    var pastHero = false, atFinal = false, onScreen = 0;
+    var sync = function () { var show = pastHero && !atFinal && onScreen === 0; sticky.classList.toggle('is-visible', show); };
     new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; sync(); }).observe(heroEl);
     new IntersectionObserver(function (e) { atFinal = e[0].isIntersecting; sync(); }).observe(final);
+    /* a barra some quando já existe um botão de agendar visível na tela */
+    var seen = new Set();
+    var btnIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      onScreen = seen.size; sync();
+    });
+    $$('main .btn--primary').forEach(function (b) { btnIo.observe(b); });
     var links = $$('.header__nav a'), map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
     var spy = new IntersectionObserver(function (entries) {

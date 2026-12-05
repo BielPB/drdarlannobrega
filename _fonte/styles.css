@@ -854,3 +854,82 @@ h2 { text-align: center; }
   .btn::after { animation: none; }
   .btn, .btn:hover { transform: none; }
 }
+
+/* ═══════════ REVISÃO DE DESIGN (dez/2026) ═══════════ */
+:root { --r-sm: 4px; --r-md: 8px; }
+
+/* raios: só dois valores no site inteiro */
+.btn, .btn::before { border-radius: var(--r-sm); }
+.btn::after { border-radius: calc(var(--r-sm) + 4px); }
+.trust__card, .mirror__block, .contrast__col, .area-card, .case, .pillar, .clinica__shot, .clinica__map,
+.clinica__address, .cta-card, .sobre__stage, .expand__card, .note, .compare { border-radius: var(--r-md); }
+.expand__card { border-radius: var(--r-md) !important; }
+
+/* linha animada só nos botões principais (hero e chamada final); os outros ficam parados */
+.btn::after { display: none; }
+.hero .btn::after, .cta-final .btn::after { display: block; }
+
+/* fade único ao entrar na tela */
+.fx-in { opacity: 0; translate: 0 14px; transition: opacity .6s ease, translate .6s var(--ease), transform .35s var(--ease), color .25s ease; }
+.fx-in.is-in { opacity: 1; translate: 0 0; }
+
+/* espelho com fechamento e botão */
+.mirror__end { text-align: center; margin-top: 48px; }
+.mirror__end .mirror__close { margin: 0 auto 28px; }
+
+/* por que + contraste */
+#diferenca .sec-header p { max-width: 60ch; margin-inline: auto; }
+.contrast__close { max-width: 760px; margin: 48px auto 0; text-align: center; font-family: var(--ff-display); font-weight: var(--fw-title); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.45; color: var(--heading); text-wrap: balance; }
+
+/* como funciona (seção escura, 4 passos) */
+#metodo .pillars { gap: 10px; }
+#metodo .approach { align-items: center; }
+
+/* áreas: grade 2x2, cards iguais */
+.areas { grid-template-columns: repeat(2, 1fr); }
+.area-card:nth-child(n) { grid-column: auto; border-top: 1px solid var(--border); }
+.area-card { padding: 32px 30px; }
+.area-card__kicker { color: var(--navy2); }
+
+/* quem vai te atender: foto do peito para cima, ocupando o bloco */
+.sobre { grid-template-columns: 440px 1fr; gap: 72px; align-items: center; }
+.sobre__stage { display: block; aspect-ratio: 4/5; padding: 36px 0 0; overflow: hidden; }
+.sobre__stage picture { display: block; }
+.sobre__doctor { width: 118%; max-width: none; height: auto; margin-left: -9%; }
+
+/* casos: depoimento com mais peso */
+.case__quote { margin-top: 16px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); font-weight: 500; line-height: 1.5; color: var(--heading); }
+.case__body { padding: 24px 26px 30px; }
+
+/* mapa como cartão (carrega o Google Maps ao clicar) */
+.clinica__media { align-items: stretch; }
+.clinica__map { min-height: 0; height: 100%; }
+.map-facade { min-height: 100%; gap: 6px; background: radial-gradient(circle at 50% 42%, rgba(141,184,255,.16) 0 18%, transparent 18.5%), radial-gradient(circle at 50% 42%, rgba(141,184,255,.09) 0 32%, transparent 32.5%), radial-gradient(circle at 50% 42%, rgba(141,184,255,.05) 0 48%, transparent 48.5%), linear-gradient(160deg, #17345f 0%, #0f2444 100%); }
+.map-facade:hover { background-color: transparent; filter: brightness(1.08); }
+.map-facade__pin { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy); margin-bottom: 10px; box-shadow: 0 0 0 8px rgba(201,168,76,.18); }
+.map-facade__pin .icon { width: 26px; height: 26px; color: var(--navy) !important; }
+.map-facade strong { font-size: var(--fs-md); color: #fff; }
+.map-facade__addr { font-size: var(--fs-sm); color: var(--on-dark-muted); }
+.map-facade__cta { margin-top: 14px; font-family: var(--ff-btn); font-weight: 600; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--gold2); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+/* vídeo: metade da rolagem morta */
+.expand--live { height: 170vh; }
+
+@media (max-width: 960px) {
+  .sobre { grid-template-columns: 1fr; gap: 40px; }
+  .sobre__photo { max-width: 420px; margin-inline: auto; width: 100%; }
+}
+@media (max-width: 680px) {
+  .areas { grid-template-columns: 1fr; }
+  .expand--live { height: 160vh; }
+  /* faixa de credenciais compacta 2x2 */
+  .trust__card { grid-template-columns: 1fr 1fr; }
+  .trust__item { padding: 16px 12px 18px; }
+  .trust__item + .trust__item { border-top: 0; border-left: 0; }
+  .trust__item:nth-child(even) { border-left: 1px solid var(--border); }
+  .trust__item:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .trust__item strong { font-size: .92rem; margin-bottom: 4px; }
+  .trust__item span { font-size: var(--fs-xs); line-height: 1.45; }
+  .clinica__map { min-height: 280px; }
+  .mirror__end .btn { width: auto; }
+}
